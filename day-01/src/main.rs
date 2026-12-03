@@ -19,11 +19,19 @@ fn main() {
 
     frequencies_vec.sort_unstable_by_key(|(_id, count)| -1 * (*count) as isize);
 
-    let answer: usize = frequencies_vec
-        .into_iter()
+    let part_one: usize = frequencies_vec
+        .iter()
         .take(3)
         .map(|(id, _count)| id.parse::<usize>().unwrap())
         .product();
 
-    println!("The answer to part one is: {answer}")
+    let part_two: usize = frequencies_vec
+        .iter()
+        .rev()
+        .take(3)
+        .map(|(id, _count)| id.parse::<usize>().unwrap())
+        .product();
+
+    println!("The answer to part one is: {part_one}");
+    println!("The answer to part two is: {part_two}");
 }
